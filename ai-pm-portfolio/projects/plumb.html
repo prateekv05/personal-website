@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plumb | Prateek Vangari</title>
+<meta name="description" content="Evidence-backed prioritisation with cited AI summaries, SQL-only metrics and an honest evaluation.">
+<meta property="og:title" content="Plumb | Prateek Vangari">
+<meta property="og:description" content="Evidence-backed prioritisation with cited AI summaries, SQL-only metrics and an honest evaluation.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+<header class="topbar">
+<div class="wrap">
+<a class="brand" href="../index.html">Prateek Vangari</a>
+<nav aria-label="Sections">
+<a href="../index.html#work">Work</a>
+<a href="../index.html#how">How I work</a>
+<a href="../index.html#experience">Experience</a>
+<a href="../index.html#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="banner t-plumb">
+<div class="wrap">
+<a class="back" href="../index.html#work">← All work</a>
+<div class="eyebrow">AI + product operations</div>
+<h1>Plumb</h1>
+<p class="one">A decision layer over support tickets and product events: what should we fix next, who does it affect, and did the fix work?</p>
+<dl class="meta"><div><dt>The loop</dt><dd>Collect, understand, quantify, decide, measure</dd></div><div><dt>Status</dt><dd>V1 (CSV) built, with later phases added on top</dd></div><div><dt>AI</dt><dd>Claude classifies and summarises; SQL produces every number</dd></div><div><dt>Stack</dt><dd>Next.js, Supabase (Postgres, pgvector, RLS), Python worker</dd></div></dl>
+<p style="margin:28px 0 0"><a class="btn" href="https://plumb-wine.vercel.app" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span></a></p>
+</div>
+</div>
+<div class="case">
+<section class="reveal"><h2>The problem</h2><p>Support tickets pile up in one tool and usage data sits in another. Ticket counts mislead: one angry customer can file twenty tickets, and a quiet enterprise account can be hurt by a bug nobody reports. Teams prioritise by volume or whoever shouts loudest, and rarely check afterwards whether a decision paid off.</p></section>
+<section class="reveal"><h2>The gap</h2><div class="tablewrap"><table><thead><tr><th scope="col">Category</th><th scope="col">What it covers</th></tr></thead><tbody><tr><td>Feedback and roadmap tools</td><td>Collect requests and link them to roadmap items, mostly by manual tagging and votes</td></tr><tr><td>Feedback-analysis tools</td><td>Theme tickets and interviews; lighter on revenue exposure and recording the decision</td></tr><tr><td>Product analytics</td><td>Strong on behaviour and funnels; do not read ticket text</td></tr><tr><td>Helpdesk built-ins</td><td>Tagging and volume reports inside the support tool only</td></tr></tbody></table></div><p>This is a general view of the categories; I have not tested these products against Plumb. Plumb is built for the join between them.</p></section>
+<section class="reveal"><h2>Product principles</h2><ul><li><b>Auditable numbers.</b> Models never produce counts. Tickets, users, accounts and ARR are always kept separate and labelled.</li><li><b>Cited claims.</b> A summary with fewer than three valid ticket citations is rejected.</li><li><b>Labelled certainty.</b> Fact, correlation, hypothesis or confirmed cause. Only a PM can promote to confirmed cause, and the system says "Insufficient evidence" rather than guessing.</li><li><b>Decision accountability.</b> An append-only history records who decided what, on which evidence.</li><li><b>Untrusted input.</b> Ticket text is treated as data, never as instructions.</li><li><b>Human corrections survive.</b> They are stored separately and persist through re-clustering.</li></ul></section>
+<section class="reveal"><h2>How I tested it</h2><p>I created a synthetic company, "Tidewell" (1,500 tickets, 180 accounts, 12 releases, 60,000 events), planted six problems, ran the real pipeline and compared it with an answer key. One run, at a recorded cost of about $0.44.</p><div class="tablewrap"><table><thead><tr><th scope="col">Finding</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Planted problems found cleanly</td><td>1 of 6 correct, 1 partly, 4 split into several clusters (each fragment pure, precision 1.00)</td></tr><tr><td>Clustering</td><td>One problem fragmented into 4 to 9 pieces</td></tr><tr><td>Classification</td><td>240 of 1,500 tickets (16%) never classified: output cut off at the token limit and whole batches dropped</td></tr><tr><td>Summaries</td><td>69 of 77 accepted; 8 sent to review because the validator rejected count words like "two tickets"</td></tr><tr><td>Event suggestions</td><td>Right event among suggestions for 6 of 6 clusters, first for 5 of 6</td></tr><tr><td>ARR ranking</td><td>Wrong: the onboarding problem (about $925K exposure in the key) ranked last because its tickets were fragmented</td></tr></tbody></table></div><div class="callout warn"><strong>What this means</strong>The safety design held (clusters were clean and the validator caught bad summaries), but the pipeline is not ready to rank revenue. This is a snapshot of one run on synthetic data, and model output is not deterministic.</div></section>
+<section class="reveal"><h2>Next</h2><ol><li>Fix classification truncation.</li><li>Fix cluster fragmentation.</li><li>Fix count words in summary prompts.</li><li>Re-run Tidewell as the regression check.</li></ol><p>Later: live connectors and automatic outcome measurement in place of a manual ship date.</p></section>
+
+<nav class="nextproj" aria-label="More work">
+<a href="../index.html#work">← All work</a>
+<a href="clipnest.html">Next: ClipNest →</a>
+</nav>
+</div>
+</main>
+<footer class="site">
+<p style="margin:0">© 2026 Prateek Vangari · <a href="mailto:vangariprateek@gmail.com">vangariprateek@gmail.com</a></p>
+</footer>
+<script src="../main.js" defer></script>
+</body>
+</html>

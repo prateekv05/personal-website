@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sightline | Prateek Vangari</title>
+<meta name="description" content="Attribution that shows model disagreement and evidence strength, with an AI layer that never computes numbers.">
+<meta property="og:title" content="Sightline | Prateek Vangari">
+<meta property="og:description" content="Attribution that shows model disagreement and evidence strength, with an AI layer that never computes numbers.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+<header class="topbar">
+<div class="wrap">
+<a class="brand" href="../index.html">Prateek Vangari</a>
+<nav aria-label="Sections">
+<a href="../index.html#work">Work</a>
+<a href="../index.html#how">How I work</a>
+<a href="../index.html#experience">Experience</a>
+<a href="../index.html#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="banner t-sightline light">
+<div class="wrap">
+<a class="back" href="../index.html#work">← All work</a>
+<div class="eyebrow">AI + analytics · product design</div>
+<h1>Sightline</h1>
+<p class="one">Marketing attribution for early-stage SaaS founders. It shows who gets credit under four models, and how sure you can be.</p>
+<dl class="meta"><div><dt>For</dt><dd>Founder or solo marketer at a seed-stage SaaS company using HubSpot, with no analyst</dd></div><div><dt>Status</dt><dd>Version 1 runs on a seeded, fictional 12-month sandbox</dd></div><div><dt>AI</dt><dd>Claude explains results. Code calculates every number</dd></div><div><dt>Not yet done</dt><dd>No founder interviews</dd></div></dl>
+<p style="margin:28px 0 0"><a class="btn" href="https://sightline-beige-mu.vercel.app" target="_blank" rel="noopener noreferrer">Try the sandbox <span aria-hidden="true">↗</span></a></p>
+</div>
+</div>
+<div class="case">
+<section class="reveal"><h2>The problem</h2><p>A small SaaS team spreads effort across LinkedIn, SEO, Reddit, email and paid ads. Each tool reports its own slice, and each tells a flattering story. None answers the question that matters:</p><p class="pull">What should we do more or less of next month, and how sure can we be?</p></section>
+<section class="reveal"><h2>Beliefs I am testing</h2><p>These are hypotheses until founder interviews confirm them.</p><ul><li><b>Small samples mislead.</b> Under 100 customers a month, one attribution number looks more certain than it is.</li><li><b>Traceable numbers earn trust.</b> Founders trust a figure they can click and see as real customer journeys.</li><li><b>Some customers are invisible.</b> Word of mouth and untracked visits are credited explicitly, never dropped.</li></ul><div class="callout warn"><strong>Main product risk</strong>Founders may not want to compare several models at all. I state this openly; it is the first thing to test.</div></section>
+<section class="reveal"><h2>How it works</h2><ul><li><b>Four models:</b> first touch, last touch, linear and self-reported, all pure functions over the same journeys. A model is disabled, with a reason, when the data cannot support it.</li><li><b>Attribution spread:</b> the minimum and maximum credit for a channel across models. It is not a statistical interval.</li><li><b>Evidence strength:</b> a rules-based High, Medium or Low label that names its weakest factor.</li><li><b>Five-part recommendations:</b> observed, why it matters, what we do not know, what to test next, and what result would change the call.</li><li><b>Honest gaps:</b> missing data shows as "Unavailable", never zero.</li></ul></section>
+<section class="reveal"><h2>Where it differs</h2><p>A comparison of tool categories by how they typically work, not a feature audit of any vendor.</p><div class="tablewrap"><table><thead><tr><th scope="col">Category</th><th scope="col">Does well</th><th scope="col">Sightline differs by</th></tr></thead><tbody><tr><td>CRM built-in reports</td><td>Already in the stack; some multi-touch</td><td>Comparing models side by side, with spread, evidence labels and a next experiment</td></tr><tr><td>Web analytics</td><td>Visitor and on-site behaviour</td><td>Starting from paying customers, and flagging where tracking is blind</td></tr><tr><td>B2B attribution platforms</td><td>Deep multi-touch journeys</td><td>Serving teams under $5k a month with no analyst; stressing uncertainty over precision</td></tr><tr><td>E-commerce attribution</td><td>Ad spend and orders</td><td>Fitting a SaaS funnel: lead to customer, MRR, sales-assisted and word of mouth</td></tr></tbody></table></div></section>
+<section class="reveal"><h2>Guardrails</h2><ul><li>Claude receives a compact snapshot of calculated values and fired rules, never names or emails.</li><li>Output must match a schema, and a numeric validator rejects any figure not in the snapshot.</li><li>If the AI fails or is rejected, the page shows deterministic text. The public demo makes no live model calls.</li><li>Language is controlled: the app says "credited" and "attributed", never "caused".</li><li>A scale recommendation needs at least 5 credited customers and evidence above Low.</li></ul></section>
+<section class="reveal"><h2>Roadmap</h2><div class="tablewrap"><table><thead><tr><th scope="col">Version</th><th scope="col">Adds</th></tr></thead><tbody><tr><td>v1.1</td><td>HubSpot, sign-in, weekly digest, live AI</td></tr><tr><td>v1.2</td><td>Better spend entry</td></tr><tr><td>v1.3</td><td>First-party link and site tracking (consent first, honours Global Privacy Control)</td></tr><tr><td>v1.4</td><td>Experiments, alerts, shareable reports</td></tr><tr><td>v1.5</td><td>Stripe, GA4, then ad-platform spend</td></tr></tbody></table></div><p>Teams, billing, Buffer and Search Console are deliberately unscheduled.</p></section>
+
+<nav class="nextproj" aria-label="More work">
+<a href="../index.html#work">← All work</a>
+<a href="plumb.html">Next: Plumb →</a>
+</nav>
+</div>
+</main>
+<footer class="site">
+<p style="margin:0">© 2026 Prateek Vangari · <a href="mailto:vangariprateek@gmail.com">vangariprateek@gmail.com</a></p>
+</footer>
+<script src="../main.js" defer></script>
+</body>
+</html>

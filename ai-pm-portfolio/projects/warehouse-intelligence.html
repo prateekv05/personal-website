@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warehouse Intelligence Platform | Prateek Vangari</title>
+<meta name="description" content="A simulated 3PL warehouse with OMS-WMS integration, shipping-label OCR, anomaly detection and a guarded AI assistant.">
+<meta property="og:title" content="Warehouse Intelligence Platform | Prateek Vangari">
+<meta property="og:description" content="A simulated 3PL warehouse with OMS-WMS integration, shipping-label OCR, anomaly detection and a guarded AI assistant.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+<header class="topbar">
+<div class="wrap">
+<a class="brand" href="../index.html">Prateek Vangari</a>
+<nav aria-label="Sections">
+<a href="../index.html#work">Work</a>
+<a href="../index.html#how">How I work</a>
+<a href="../index.html#experience">Experience</a>
+<a href="../index.html#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="banner t-warehouse">
+<div class="wrap">
+<a class="back" href="../index.html#work">← All work</a>
+<div class="eyebrow">AI + operations · portfolio project</div>
+<h1>Warehouse Intelligence Platform</h1>
+<p class="one">AI in a warehouse is only useful inside guardrails. Deterministic rules and people make every operational decision; AI only suggests.</p>
+<dl class="meta"><div><dt>My role</dt><dd>Product owner: defined requirements and acceptance criteria, made the product decisions and directed an AI-assisted build</dd></div><div><dt>Status</dt><dd>Core built, assistant in progress</dd></div><div><dt>Data</dt><dd>Synthetic only. Every system is a simulation</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, PostgreSQL + pgvector, React, TypeScript, Docker</dd></div></dl>
+
+</div>
+</div>
+<div class="case">
+<section class="reveal"><h2>The problem</h2><p>Warehouses run on connected systems and still hit the same recurring problems. These are my starting assumptions, not findings from user research.</p><div class="tablewrap"><table><thead><tr><th scope="col">Problem</th><th scope="col">What the platform does</th></tr></thead><tbody><tr><td>Inventory discrepancies</td><td>Balance per SKU and location, backed by an append-only ledger with an actor and reason on every change</td></tr><tr><td>Unreadable or wrong shipping labels</td><td>Reads barcode and text, validates them, and asks a person to approve</td></tr><tr><td>Delayed orders, poor visibility</td><td>Allocates stock without overselling and derives one reason for each delayed order</td></tr><tr><td>Disconnected systems</td><td>Links a separate order system and warehouse system over HTTP, with retries and duplicate protection</td></tr><tr><td>Hard root-cause analysis</td><td>Detects stock anomalies and shows the records behind each one</td></tr></tbody></table></div></section>
+<section class="reveal"><h2>Who it is for</h2><p>Simulated warehouse managers, operators and technology analysts. It is deliberately not a commercial WMS, a production 3PL platform or a replacement for SAP, Manhattan or Körber. I tested none of those and make no claim to be better.</p><p>Success means a credible working demonstration, not the largest application: a reviewer can run it and find each claim backed by a test or a result file. No external reviewer has done that yet.</p></section>
+<section class="reveal"><h2>Key product decisions</h2><div class="tablewrap"><table><thead><tr><th scope="col">I chose</th><th scope="col">Over</th><th scope="col">Because</th></tr></thead><tbody><tr><td>AI suggests, people decide</td><td>AI acting on its own</td><td>Consequential actions need human approval</td></tr><tr><td>Modular app plus a separate mock order system</td><td>Microservices</td><td>Real integration without the overhead</td></tr><tr><td>Database outbox and worker</td><td>A message broker</td><td>Reliable retries with no new infrastructure</td></tr><tr><td>Stock ledger plus balance table</td><td>Balance only</td><td>Fast reads and a full audit trail</td></tr><tr><td>Server-side sessions</td><td>Signed stateless cookies</td><td>Access can be revoked immediately</td></tr><tr><td>RapidOCR for label text</td><td>PaddleOCR, EasyOCR</td><td>Same field recall on 20 labels, with less time, memory and size</td></tr></tbody></table></div></section>
+<section class="reveal"><h2>AI guardrails, enforced in code</h2><ul><li>A language model never runs SQL and never invents operational data.</li><li>The assistant picks from a fixed list of tools; code checks the numbers and identifiers it cites; a person approves any write.</li><li>A value read by the optional label model must appear on the label, or it is dropped and flagged. Unknown values stay empty.</li><li>Only one service can change stock. A test fails if other code writes the table, and the database blocks edits to ledger rows.</li></ul></section>
+<section class="reveal"><h2>What I measured</h2><div class="tablewrap"><table><thead><tr><th scope="col">Measure (synthetic data)</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Label fields read correctly, 50 held-out labels</td><td>397 of 400</td></tr><tr><td>Labels with all eight fields correct</td><td>47 of 50</td></tr><tr><td>Wrong values reported with high confidence</td><td>0 of 400</td></tr><tr><td>Anomaly precision and recall, 20 held-out scenarios</td><td>13 of 13 each</td></tr><tr><td>Procedure search, right passage in top five, 42 questions</td><td>Keyword 25, meaning-based 41, combined 38</td></tr><tr><td>Assistant accuracy</td><td>Not measured yet</td></tr></tbody></table></div></section>
+<section class="reveal"><h2>What went against expectations</h2><p>Neither advanced anomaly method clearly beat the simple baseline, so neither was adopted.</p><p>Combined search never beat meaning-based search, yet it is still the default. That choice is open and I would revisit it with a larger question set.</p></section>
+<section class="reveal"><h2>Known limits and next steps</h2><ul><li>Photographed labels and a physical barcode scanner are untested.</li><li>The optional label model step has never run against a real model.</li><li>Next: finish the assistant, then deploy a public sandbox.</li></ul></section>
+
+<nav class="nextproj" aria-label="More work">
+<a href="../index.html#work">← All work</a>
+<a href="sightline.html">Next: Sightline →</a>
+</nav>
+</div>
+</main>
+<footer class="site">
+<p style="margin:0">© 2026 Prateek Vangari · <a href="mailto:vangariprateek@gmail.com">vangariprateek@gmail.com</a></p>
+</footer>
+<script src="../main.js" defer></script>
+</body>
+</html>
